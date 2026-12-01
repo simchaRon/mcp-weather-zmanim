@@ -15,9 +15,10 @@ Data: [Open-Meteo](https://open-meteo.com) (weather) and [Hebcal](https://www.he
 It has a small UI (an MCP App) that shows inside Claude.
 
 ## Setup
-1. Install Node.js 20 or newer.
-2. Run `npm install`.
-3. Run `npm run build`. This creates `dist/view.html` (the UI). Do this again after any change in `src/`.
+1. Get the code: `git clone https://github.com/simchaRon/mcp-weather-zmanim.git`, then `cd mcp-weather-zmanim`.
+2. Install Node.js 20 or newer.
+3. Run `npm install`.
+4. Run `npm run build`. This creates `dist/view.html` (the UI). Do this again after any change in `src/`.
 
 ## Run
 `npm start` (talks over stdio). Add it to Claude as a local MCP server:

@@ -11,6 +11,7 @@
 - `city` is optional in all tools. The default is Jerusalem.
 - Clearer output: readable Hebrew text, Hebrew date, 13 zmanim (מג״א and גר״א), weather description and icons.
 - The ngrok URL is no longer in the code. Set `MCP_SERVER_URL` in `.env`.
+- The code is on GitHub as a public repo: https://github.com/simchaRon/mcp-weather-zmanim
 
 ## Next
 - Test the UI inside Claude and fix layout issues.
