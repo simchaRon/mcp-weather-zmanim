@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Weather & Zmanim</title>
+<style>
+  :root { color-scheme: light dark; --bg: #fff; --fg: #1b1f24; --muted: #6b7280; --card: #f3f5f8; --accent: #2563eb; --warm: #d9622b; --cool: #2f7fd1; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1b1d21; --fg: #e8eaed; --muted: #9aa0a6; --card: #272a30; --accent: #6ea0ff; --warm: #f08a4b; --cool: #6ea8ec; } }
+  body { margin: 0; padding: 16px; background: var(--bg); color: var(--fg); font: 14px/1.5 system-ui, "Segoe UI", sans-serif; }
+  form { display: flex; gap: 8px; margin-bottom: 12px; }
+  input { flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--muted); background: var(--card); color: var(--fg); }
+  button { padding: 8px 12px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; }
+  button.alt { background: var(--card); color: var(--fg); border: 1px solid var(--muted); }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  h2 { margin: 0 0 8px; font-size: 18px; }
+  .big { font-size: 40px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+  .card { background: var(--card); border-radius: 10px; padding: 10px; }
+  .card small { color: var(--muted); display: block; }
+  #out { position: relative; }
+  .panel { margin-top: 8px; }
+  svg { width: 100%; height: auto; display: block; direction: ltr; }
+  .grid { stroke: var(--muted); stroke-opacity: .25; stroke-width: 1; }
+  .ax { fill: var(--muted); font-size: 10px; }
+  .lbl { font-size: 10px; font-weight: 600; }
+  .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .s-warm { stroke: var(--warm); } .s-cool { stroke: var(--cool); }
+  .s-warm-fill { fill: var(--warm); fill-opacity: .15; }
+  .s-warm-t { fill: var(--fg); } .s-cool-t { fill: var(--fg); }
+  .dot { fill: var(--card); stroke-width: 2; r: 3; } .dot.s-warm { stroke: var(--warm); } .dot.s-cool { stroke: var(--cool); }
+  .bar { fill: var(--cool); }
+  .bar:hover { fill: var(--accent); }
+  .hit { fill: transparent; } .hit:hover { fill: var(--muted); fill-opacity: .12; }
+  .tl-bg { fill: var(--muted); fill-opacity: .2; } .tl-day { fill: var(--warm); fill-opacity: .55; }
+  .tl-dot { fill: var(--fg); stroke: var(--card); stroke-width: 2; }
+  .legend { display: flex; gap: 12px; margin: 2px 0 4px; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 4px; }
+  .sw.s-warm { background: var(--warm); } .sw.s-cool { background: var(--cool); }
+  #tip { position: absolute; pointer-events: none; background: var(--fg); color: var(--bg); padding: 4px 8px; border-radius: 6px; font-size: 12px; white-space: nowrap; z-index: 5; }
+  .err { color: #dc2626; }
+  .muted { color: var(--muted); }
+  h3 { margin: 14px 0 6px; font-size: 15px; }
+  .date { margin-bottom: 4px; }
+  .days { grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)); stroke: none; }
+  .day { text-align: center; } .day .icon { font-size: 28px; line-height: 1.3; } .day b { font-size: 16px; }
+  tr.main td { font-weight: 600; }
+  td.time { font-variant-numeric: tabular-nums; text-align: end; }
+  table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  td, th { padding: 6px 4px; text-align: start; border-bottom: 1px solid var(--card); }
+</style>
+</head>
+<body>
+  <form id="f">
+    <input id="city" placeholder="שם עיר (ברירת מחדל: ירושלים)" />
+    <button type="submit">חפש</button>
+  </form>
+  <div class="tabs" id="tabs"></div>
+  <div id="out" class="muted">ממתין לנתונים...</div>
+  <div id="tip" hidden></div>
+  <script type="module" src="./view.js"></script>
+</body>
+</html>

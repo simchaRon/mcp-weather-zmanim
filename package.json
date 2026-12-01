@@ -1,0 +1,28 @@
+{
+  "name": "mcp-weather-zmanim",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "node build.mjs",
+    "start": "node index.js",
+    "start:http": "node index.js --http",
+    "examples": "node --env-file-if-exists=.env examples.js",
+    "ai":"node --env-file-if-exists=.env ai_client.js"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "@google/genai": "^3.0.0",
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "axios": "^1.21.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
